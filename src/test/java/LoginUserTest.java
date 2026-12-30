@@ -43,10 +43,23 @@ public class LoginUserTest extends BaseApiTest {
     }
 
     @Test
+    @DisplayName("Login with wrong email")
+    public void loginUserWrongEmail() {
+        UserModel wrongEmail = new UserModel("wrong-" + getUniqueEmail(), PASSWORD, NAME);
+
+        loginUser(wrongEmail)
+                .then()
+                .log().all()
+                .statusCode(SC_UNAUTHORIZED)
+                .body("success", equalTo(false))
+                .body("message", equalTo("email or password are incorrect"));
+    }
+
+    @Test
     @DisplayName("Login with wrong password")
     public void loginUserWrongPassword() {
-
         UserModel wrongPassword = new UserModel(getUniqueEmail(), "0000", NAME);
+
         loginUser(wrongPassword)
                 .then()
                 .log().all()
@@ -54,6 +67,7 @@ public class LoginUserTest extends BaseApiTest {
                 .body("success", equalTo(false))
                 .body("message", equalTo("email or password are incorrect"));
     }
+
 
 
     @After

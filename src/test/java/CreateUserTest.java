@@ -66,6 +66,33 @@ public class CreateUserTest extends BaseApiTest {
 
     }
 
+    @Test
+    @DisplayName("Create user with empty password")
+    @Description("Test to create user with empty password")
+    public void createUserWithEmptyPassword() {
+        String email = getUniqueEmail();
+
+        user = new UserModel(email, "", NAME);
+        createUser(user)
+                .then()
+                .log().all()
+                .statusCode(SC_FORBIDDEN)
+                .body("message", equalTo("Email, password and name are required fields"));
+    }
+
+    @Test
+    @DisplayName("Create user with empty name")
+    @Description("Test to create user with empty name")
+    public void createUserWithEmptyName() {
+        String email = getUniqueEmail();
+        user = new UserModel(email, PASSWORD, "");
+        createUser(user)
+                .then()
+                .log().all()
+                .statusCode(SC_FORBIDDEN)
+                .body("message", equalTo("Email, password and name are required fields"));
+    }
+
     @After
     public void cleanUp() {
         if (accessToken != null) {
